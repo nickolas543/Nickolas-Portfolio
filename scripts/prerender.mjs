@@ -2,9 +2,9 @@
 import { readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { render } from '../dist-ssr/entry-server.js';
 
-// Netlify da la dirección del sitio en URL. Con ella, la imagen para compartir y los enlaces entre
-// idiomas quedan completos, como los piden WhatsApp, LinkedIn y los buscadores.
-const site = (process.env.SITE_URL || process.env.URL || '').replace(/\/$/, '');
+// Con la dirección del sitio, la imagen para compartir y los enlaces entre idiomas quedan completos,
+// como los piden WhatsApp, LinkedIn y los buscadores. SITE_URL la cambia para otra dirección.
+const site = (process.env.SITE_URL || 'https://portafolionicko.netlify.app').replace(/\/$/, '');
 
 for (const [lang, file, path] of [['es', 'dist/index.html', '/'], ['en', 'dist/en/index.html', '/en/']]) {
   let html = (await readFile(file, 'utf8')).replace('<!--app-->', () => render(lang));

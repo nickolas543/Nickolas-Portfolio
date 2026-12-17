@@ -1,5 +1,7 @@
 # Portfolio: a personal website with a manga touch
 
+**Live site:** [portafolionicko.netlify.app](https://portafolionicko.netlify.app) · [English version](https://portafolionicko.netlify.app/en/)
+
 ![Home page of the portfolio: a manga illustration in a circle, a code note, the greeting and two buttons](public/img/compartir.jpg)
 
 ## Hi, I'm Nickolas 👋
