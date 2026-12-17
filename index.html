@@ -16,12 +16,9 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
     <script>
-      // Antes de pintar: respeta la preferencia de movimiento del sistema o la que se eligió en la página.
-      (function (html) {
-        var saved;
-        try { saved = localStorage.getItem('motion'); } catch (e) {}
-        html.dataset.motion = saved || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on');
-      })(document.documentElement);
+      // Antes de pintar: animaciones encendidas en computadora y apagadas en pantallas táctiles.
+      // El botón de la cabecera las cambia solo durante la visita; al recargar vuelve este valor.
+      document.documentElement.dataset.motion = matchMedia('(pointer: coarse)').matches ? 'off' : 'on';
     </script>
   </head>
   <body>

@@ -19,8 +19,8 @@ function followAnchor(event, lenis) {
 }
 
 /**
- * Animaciones y scroll suavizado. La primera vez sigue la preferencia del sistema
- * (lo decide el script de index.html) y el botón de la cabecera la cambia.
+ * Animaciones y scroll suavizado. Al cargar, el script de index.html las enciende en
+ * computadora y las apaga en celular; el botón de la cabecera las cambia durante la visita.
  */
 export function useMotion() {
   const [on, setOn] = useState(true);
@@ -34,7 +34,7 @@ export function useMotion() {
     const onClick = (event) => { if (lenis) followAnchor(event, lenis); };
     document.addEventListener('click', onClick);
     import('lenis').then(({ default: Lenis }) => {
-      // La preferencia del sistema ya se respeta con data-motion; aquí manda el botón.
+      // Manda data-motion (el valor inicial y el botón), no el ajuste del sistema.
       if (!cancelled) lenis = new Lenis({ autoRaf: true, lerp: 0.07, respectReducedMotion: false });
     });
     return () => {
@@ -47,11 +47,6 @@ export function useMotion() {
   const toggle = () => {
     const next = on ? 'off' : 'on';
     document.documentElement.dataset.motion = next;
-    try {
-      localStorage.setItem('motion', next);
-    } catch {
-      // Sin almacenamiento, la elección dura hasta cerrar la página.
-    }
     setOn(!on);
   };
 

@@ -38,7 +38,7 @@ The site is in Spanish and English. Both versions are built as complete HTML, so
 ## Technical highlights
 
 - **Pre-rendered pages:** React renders each language to HTML at build time, then takes over in the browser.
-- **Accessibility:** keyboard navigation, a skip link, text for screen readers and respect for the system's reduced motion setting on the first visit.
+- **Accessibility:** keyboard navigation, a skip link, text for screen readers and motion on by default on computers and off on phones, with a header button to switch it.
 - **Light background:** the lights are drawn on one canvas from four small pre-drawn images, and stop when motion is paused.
 - **No jumps while moving:** pictures further down are prepared while the browser is idle.
 - **Content apart from design:** all texts live in one file per language.
