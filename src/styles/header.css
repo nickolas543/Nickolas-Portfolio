@@ -1,0 +1,38 @@
+/* Barra de vidrio flotante. El vidrio va en ::before para que el menú pueda desenfocar la página */
+.header { position: sticky; z-index: 20; top: 0.75rem; width: fit-content; max-width: calc(100% - 1.5rem); margin: 0.75rem auto 0; }
+.header-bar { position: relative; display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.5rem); padding: 0.35rem 0.6rem 0.35rem 1.5rem; }
+/* Casi transparente. El brillo reducido solo se nota sobre zonas claras, para que el texto se lea siempre */
+.header-bar::before, .header-nav { border: 1px solid rgb(210 225 245 / 0.14); background: linear-gradient(180deg, rgb(190 210 240 / 0.1), rgb(190 210 240 / 0.02)); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 16px 32px -20px rgb(1 4 9 / 0.8); backdrop-filter: blur(16px) saturate(1.6) brightness(0.42); }
+.header-bar::before { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: 999px; }
+.header-name { font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.02em; line-height: 2.75rem; white-space: nowrap; }
+.header-nav ul { position: relative; display: flex; gap: 0.25rem; }
+/* Marcador: una gota de vidrio que se desliza a la sección actual */
+.header-nav ul::before { content: ''; position: absolute; top: 0; left: 0; width: var(--w, 0); height: var(--h, 0); border-radius: 999px; background: linear-gradient(180deg, rgb(203 184 255 / 0.2), rgb(182 156 255 / 0.08)); box-shadow: inset 0 0 0 1px rgb(203 184 255 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.18); transform: translate(var(--x, 0), var(--y, 0)); transition: transform 0.6s var(--out), width 0.6s var(--out); }
+.header-nav a { position: relative; display: flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; padding-inline: 1rem; border-radius: 999px; color: #d5dce5; transition: color 0.3s; }
+.header-nav svg { transition: color 0.3s; }
+.header-nav a:is(:hover, [aria-current]) { color: var(--ink); }
+.header-nav a:is(:hover, [aria-current]) svg { color: var(--accent-up); }
+.icon-button:hover { background: rgb(203 184 255 / 0.14); }
+.header-tools { display: flex; align-items: center; gap: 0.15rem; }
+.icon-button { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; color: var(--ink); font-size: 0.9375rem; font-weight: 600; transition: background-color 0.3s; }
+.header-toggle { display: none; }
+
+@media (min-width: 52rem) {
+  .header-nav { border: 0; background: none; box-shadow: none; backdrop-filter: none; }
+}
+@media (max-width: 51.99rem) {
+  .header { width: auto; }
+  .header-bar { justify-content: space-between; }
+  .header-toggle { display: inline-grid; }
+  .header-nav { position: absolute; inset: calc(100% + 0.5rem) 0 auto; padding: 0.6rem; border-radius: 22px; visibility: hidden; opacity: 0; transform: translateY(-0.5rem); transition: opacity 0.25s, transform 0.4s var(--out), visibility 0s 0.25s; }
+  .header[data-open='true'] .header-nav { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  .header-nav { background: linear-gradient(180deg, rgb(190 210 240 / 0.12), rgb(190 210 240 / 0.05)), rgb(13 17 23 / 0.45); }
+  .header-nav ul::before, .header-nav a { border-radius: 14px; }
+  .header-nav ul { flex-direction: column; }
+  .header-nav a { gap: 0.9rem; min-height: 3.25rem; font-size: 1.125rem; }
+}
+@media (max-width: 23.99rem) {
+  .header-bar { padding-left: 0.9rem; gap: 0.25rem; }
+  .header-name { font-size: 0.9375rem; }
+  .header-tools .icon-button { width: 2.4rem; }
+}

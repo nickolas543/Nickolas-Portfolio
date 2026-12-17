@@ -1,0 +1,60 @@
+@font-face { font-family: 'Bricolage Grotesque'; font-weight: 200 800; font-display: swap; src: url('/fonts/bricolage-grotesque-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Martian Mono'; font-weight: 100 800; font-display: swap; src: url('/fonts/martian-mono-latin.woff2') format('woff2'); }
+
+/* Paleta oscura de GitHub más un solo acento */
+:root {
+  --canvas: #0d1117;
+  --edge: #3d444d;
+  --ink: #f0f6fc;
+  --muted: #a3abb5;
+  --well: rgb(5 8 13 / 0.38);
+  --accent: #b69cff;
+  --accent-up: #cbb8ff;
+
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --section: clamp(3.75rem, 7.5vw, 6.5rem);
+  --radius: 16px;
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { background: var(--canvas); color-scheme: dark; scroll-padding-top: 5.5rem; scrollbar-color: var(--edge) var(--canvas); -webkit-text-size-adjust: 100%; }
+body { overflow-x: clip; text-align: center; color: var(--ink); font: 400 1.0625rem/1.6 'Bricolage Grotesque', 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--accent); color: var(--canvas); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+:is(main, section):focus { outline: none; }
+ul { padding: 0; list-style: none; }
+img, svg { display: block; }
+img { max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+h1, h2, h3 { font-weight: 700; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -0.03em; }
+p { text-wrap: pretty; }
+
+/* Lucecitas del fondo, detrás de todo */
+.lights-sky { position: fixed; z-index: -1; inset: 0 0 auto; width: 100%; height: 100lvh; pointer-events: none; }
+
+.wrap { width: 100%; max-width: calc(66rem + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: calc(var(--section) * 0.6); }
+.section:last-child { padding-bottom: var(--section); }
+.lead { max-width: 34rem; margin-inline: auto; color: var(--muted); font-size: 1.125rem; }
+.head { display: grid; justify-items: center; gap: 0.6rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; z-index: 30; top: 0.75rem; left: 0.75rem; padding: 0.75rem 1rem; border-radius: 8px; background: var(--accent); color: var(--canvas); font-weight: 600; transform: translateY(-200%); }
+.skip:focus { transform: none; }
+
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3rem; padding: 0.6rem 1.35rem; border: 1px solid var(--accent); border-radius: 10px; background: var(--accent); color: var(--canvas); font-weight: 600; line-height: 1.2; transition: background-color 0.3s, border-color 0.3s, color 0.3s, transform 0.5s var(--out); }
+.button:hover { border-color: var(--accent-up); background: var(--accent-up); }
+.button:active { transform: scale(0.97); }
+.button svg { width: 18px; height: 18px; transition: transform 0.5s var(--out); }
+.button-glass { border-color: rgb(190 215 240 / 0.16); background: linear-gradient(rgb(150 180 210 / 0.2), rgb(120 145 175 / 0.1)); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 8px 18px -8px rgb(1 4 9 / 0.7); color: var(--ink); }
+.button-glass:hover { border-color: var(--ink); background: var(--ink); color: var(--canvas); }
+/* Vidrio con relieve: luz arriba, sombra abajo y relleno translúcido */
+.glass { border: 1px solid rgb(190 215 240 / 0.13); background: linear-gradient(180deg, rgb(140 170 205 / 0.2), rgb(110 135 165 / 0.08)); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.15), inset 0 -1px 0 rgb(1 4 9 / 0.35), 0 26px 46px -22px rgb(1 4 9 / 0.85); }
+.panel { padding: clamp(1.5rem, 4vw, 3rem); border-radius: 24px; }
+
+.link { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 2.75rem; font-weight: 600; transition: color 0.3s; }
+.link:hover { color: var(--accent); }
+.link svg { transition: transform 0.5s var(--out); }

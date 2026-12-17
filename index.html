@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nickolas Almendariz, desarrollador full stack</title>
+    <meta name="description" content="Portafolio de Nickolas Almendariz, estudiante de Ingeniería de Sistemas de Información en la UPC. Sistemas web completos, de la interfaz a la base de datos." />
+    <meta name="theme-color" content="#0d1117" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Nickolas Almendariz, desarrollador full stack" />
+    <meta property="og:description" content="Portafolio de Nickolas Almendariz, estudiante de Ingeniería de Sistemas de Información en la UPC. Sistemas web completos, de la interfaz a la base de datos." />
+    <meta vite-ignore property="og:image" content="/img/compartir.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link vite-ignore rel="alternate" hreflang="es" href="/" />
+    <link vite-ignore rel="alternate" hreflang="en" href="/en/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // Antes de pintar: respeta la preferencia de movimiento del sistema o la que se eligió en la página.
+      (function (html) {
+        var saved;
+        try { saved = localStorage.getItem('motion'); } catch (e) {}
+        html.dataset.motion = saved || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on');
+      })(document.documentElement);
+    </script>
+  </head>
+  <body>
+    <div id="root"><!--app--></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

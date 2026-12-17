@@ -1,0 +1,92 @@
+/* Proyectos */
+.cards { display: grid; gap: 2.75rem 2rem; }
+.card { position: relative; width: 100%; max-width: 30rem; margin-inline: auto; }
+.shot { overflow: hidden; margin-bottom: 1.25rem; border: 1px solid rgb(190 215 240 / 0.13); border-radius: var(--radius); aspect-ratio: 3 / 2; transition: border-color 0.4s; }
+.card:hover .shot { border-color: var(--accent); }
+.shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--out), filter 0.6s; }
+.shot-commands { display: flex; flex-direction: column; justify-content: center; background: var(--well); color: var(--accent-up); font: 400 clamp(1.1rem, 1.7vw, 1.3rem)/1.9 'Martian Mono', Consolas, monospace; letter-spacing: -0.04em; }
+.card h3 { font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.015em; }
+.card > h3 + p { margin-top: 0.35rem; color: var(--muted); line-height: 1.5; }
+.card-links { display: flex; justify-content: center; gap: 1.25rem; margin-top: 0.15rem; }
+.card-links a { font-size: 1rem; }
+.card-links a:first-child::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
+.card-links a + a { position: relative; z-index: 1; }
+/* En blanco y negro como las ilustraciones; al señalarlas vuelve su color */
+@media (hover: hover) {
+  .shot img { filter: grayscale(1); }
+  .card:is(:hover, :focus-within) .shot img { filter: none; }
+}
+/* En celular, cada proyecto es una fila: miniatura a un lado y texto al otro */
+@media (max-width: 47.99rem) {
+  .cards { gap: 1.5rem; }
+  .card { display: grid; grid-template-columns: 7rem minmax(0, 1fr); align-items: center; column-gap: 1rem; max-width: 26rem; text-align: left; }
+  .shot { grid-row: 1 / 4; width: 100%; height: 6.25rem; margin: 0; aspect-ratio: auto; }
+  .shot-commands { font-size: 0.75rem; text-align: center; white-space: nowrap; }
+  .card h3 { align-self: end; font-size: 1.125rem; }
+  .card > h3 + p { margin-top: 0.15rem; font-size: 0.9375rem; line-height: 1.35; }
+  .card-links { justify-content: flex-start; gap: 1rem; margin: 0; }
+  .card-links a { font-size: 0.9375rem; }
+}
+
+/* Contacto: una viñeta cortada en diagonal, con un filo lavanda */
+.contact { display: grid; grid-template-columns: minmax(0, 1fr); overflow: clip; border-radius: 24px; }
+.art { position: relative; aspect-ratio: 4 / 3; background: var(--accent); clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%); }
+.art-cut { position: absolute; inset: 0; overflow: hidden; container-type: size; clip-path: polygon(0 0, 100% 0, 100% calc(88% - 5px), 0 calc(100% - 5px)); }
+.art-square { position: absolute; bottom: 0; left: 0; width: max(100cqw, 100cqh); aspect-ratio: 1; }
+.contact-body { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; padding: 0 1.25rem 1.75rem; }
+
+/* El título es su globo de diálogo */
+.say { position: relative; max-width: 100%; padding: 1.6rem 2.4rem 1.75rem; border-radius: 47% 53% 51% 49% / 54% 51% 49% 46%; background: var(--ink); color: var(--canvas); font-size: clamp(1.45rem, 6.4vw, 2rem); }
+.say::before { content: ''; position: absolute; top: -1.4rem; left: 42%; width: 2.25rem; height: 2.25rem; background: inherit; clip-path: path('M8 2 C12 16 22 24 36 28 L4 36 C10 24 10 12 8 2 Z'); }
+.contact .lead { margin-block: 1.25rem 1.5rem; }
+
+.ways { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; width: 100%; max-width: 38rem; }
+.way { justify-content: flex-start; gap: 0.9rem; width: 100%; min-height: 4rem; padding: 0.6rem 1.1rem; border-radius: 14px; text-align: left; white-space: nowrap; }
+.way svg { flex: none; width: 1.35rem; height: 1.35rem; }
+.way small { display: block; margin-bottom: 0.15rem; font-size: 0.875rem; font-weight: 400; opacity: 0.78; }
+.ways li:first-child .way { border-color: var(--accent); background: var(--accent); color: var(--canvas); }
+.ways li:first-child .way:hover { border-color: var(--accent-up); background: var(--accent-up); }
+.ways li:first-child small { opacity: 1; }
+
+.art-square > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.art-dots, .art-heart { fill: #1a1a1a; transition: opacity 0.3s; }
+.art-heart { opacity: 0; }
+.contact:has(a:hover, a:focus-visible, .art:hover) .art-dots { opacity: 0; }
+.contact:has(a:hover, a:focus-visible, .art:hover) .art-heart { opacity: 1; }
+
+.footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.25rem 1.25rem; padding-bottom: 2.5rem; color: var(--muted); }
+.footer .link { color: var(--ink); }
+.footer .link:hover { color: var(--accent); }
+
+@media (min-width: 40rem) and (max-width: 59.99rem) {
+}
+@media (min-width: 40rem) {
+  .ways { grid-template-columns: 1fr 1fr; }
+  .say { width: 23rem; font-size: 2.35rem; }
+}
+@media (min-width: 40rem) and (max-width: 59.99rem) {
+  .art { aspect-ratio: 8 / 5; }
+  .contact-body { padding-bottom: 2.5rem; }
+}
+@media (min-width: 48rem) {
+  .cards { grid-template-columns: repeat(3, 1fr); gap: 2rem clamp(1.25rem, 3vw, 2.25rem); }
+}
+@media (min-width: 60rem) {
+  .contact { grid-template-columns: 2fr 3fr; }
+  .art { aspect-ratio: auto; clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%); }
+  .art-cut { clip-path: polygon(0 0, calc(100% - 6px) 0, calc(84% - 6px) 100%, 0 100%); }
+  .contact-body { padding: 2.75rem 2.25rem 2.75rem 0; }
+  .say::before { top: auto; bottom: 24%; left: -1.75rem; width: 3.25rem; clip-path: path('M52 2 C38 13 20 19 0 18 C16 28 36 32 52 30 Z'); }
+}
+@media (max-width: 23.99rem) {
+  .card { grid-template-columns: 5.5rem minmax(0, 1fr); column-gap: 0.75rem; }
+  .shot-commands { font-size: 0.6875rem; }
+  .card-links { gap: 0.75rem; }
+  .card-links a { gap: 0.15rem; font-size: 0.875rem; }
+  .contact-body { padding-inline: 0.85rem; }
+  .way { gap: 0.6rem; padding-inline: 0.75rem; font-size: 0.9375rem; letter-spacing: -0.01em; }
+}
+@media (min-width: 60rem) and (max-width: 69.99rem) {
+  .contact-body { padding-right: 1.5rem; }
+  .way { gap: 0.7rem; padding-inline: 0.85rem; font-size: 0.9375rem; }
+}

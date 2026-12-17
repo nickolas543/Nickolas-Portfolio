@@ -1,0 +1,32 @@
+.hero { display: grid; gap: 2.75rem; justify-items: center; padding-block: clamp(2rem, 4vw, 3rem) clamp(2.5rem, 5vw, 4rem); }
+h1 { font-size: clamp(2.5rem, 6.4vw, 4.75rem); line-height: 1; letter-spacing: -0.035em; }
+h1 span { color: var(--accent); }
+.hero-claim { margin-top: 0.6rem; font-size: clamp(1.4rem, 2.7vw, 2.1rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
+.hero .lead { margin-block: 1rem 1.75rem; }
+
+/* Retrato: luna lavanda detrás, ilustración en círculo y globo que se sale.
+   El globo lo ensancha hacia un lado; el translateX deja el círculo en el centro de la página. */
+.portrait { position: relative; width: 100%; max-width: 27rem; order: -1; aspect-ratio: 670 / 560; transform: translateX(-9%); }
+.portrait::before { content: ''; position: absolute; top: -5%; right: -3.5%; width: 83.58%; aspect-ratio: 1; border-radius: 50%; background: var(--accent); }
+.portrait-disc { position: absolute; inset: 0 0 0 auto; width: 83.58%; overflow: hidden; border-radius: 50%; background: var(--accent); }
+.portrait-disc img { position: absolute; top: 0; right: 0; width: 119.64%; max-width: none; }
+.portrait-bubble { position: absolute; inset: 0; width: 100%; clip-path: inset(14.2% 75.9% 43% 4.9% round 8% / 11%); transform-origin: 24% 37%; }
+.code { position: absolute; text-align: left; right: -16%; bottom: -5%; padding: 1rem 1.25rem; border-radius: 14px; backdrop-filter: blur(14px) saturate(1.3); color: var(--muted); font: 400 0.8125rem/1.75 'Martian Mono', Consolas, monospace; letter-spacing: -0.02em; }
+/* Un velo oscuro bajo el vidrio para que el código se lea sobre el dibujo */
+.code.glass { background: linear-gradient(180deg, rgb(140 170 205 / 0.2), rgb(110 135 165 / 0.08)), rgb(13 17 23 / 0.72); color: var(--ink); }
+.code code { font: inherit; }
+.code i { color: var(--accent-up); font-style: normal; }
+.code b { color: var(--accent-up); font-weight: 400; }
+
+@media (max-width: 39.99rem) {
+  .portrait { width: 90%; }
+  .code { display: none; }
+}
+@media (min-width: 40rem) and (max-height: 52rem) {
+  .hero { gap: 2rem; padding-block: 1.25rem 2rem; }
+  .portrait { max-width: 21rem; }
+  .code { right: -32%; }
+  h1 { font-size: 3.5rem; }
+  .hero-claim { font-size: 1.6rem; }
+  .hero .lead { margin-block: 0.6rem 1.25rem; }
+}

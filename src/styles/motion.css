@@ -1,0 +1,35 @@
+/* Todo lo que se mueve vive aquí y depende del botón de la cabecera */
+[data-motion='off'] :is(*, *::before, *::after) { animation: none !important; transition: none !important; }
+
+/* Entrada de la portada */
+[data-motion='on'] .hero-text > * { animation: rise 1s var(--out) both; }
+[data-motion='on'] .hero-text > :nth-child(2) { animation-delay: 0.07s; }
+[data-motion='on'] .hero-text > :nth-child(3) { animation-delay: 0.14s; }
+[data-motion='on'] .hero-text > :nth-child(4) { animation-delay: 0.21s; }
+[data-motion='on'] .hero-text > :nth-child(n + 5) { animation-delay: 0.28s; }
+[data-motion='on'] .portrait::before { animation: moon 1.4s var(--out) both; }
+[data-motion='on'] .portrait-disc { animation: fade 0.9s var(--out) both; }
+[data-motion='on'] .portrait-bubble { animation: pop 0.8s 0.7s var(--out) both, float 5s 1.6s ease-in-out infinite; }
+[data-motion='on'] .code { animation: rise 1s 0.5s var(--out) both; }
+
+/* Al bajar, cada bloque aparece suave */
+@supports (animation-timeline: view()) {
+  [data-motion='on'] .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 5% entry 75%; }
+  [data-motion='on'] .say { animation: pop linear both; animation-timeline: view(); animation-range: entry 40% cover 30%; }
+  /* El código se escribe línea por línea a medida que bajas */
+  [data-motion='on'] .window { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  [data-motion='on'] .line { animation: write linear both; animation-timeline: view(); animation-range: entry 20% cover 28%; }
+}
+
+[data-motion='on'] .card:hover .shot img { transform: scale(1.04); }
+[data-motion='on'] .footer .link:hover svg { transform: translateY(-3px); }
+[data-motion='on'] .cursor { animation: blink 1.2s steps(2, jump-none) infinite; }
+[data-motion='on'] .button:not(.way):hover svg { transform: translateX(3px); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(1.75rem); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes moon { from { transform: translate(-4%, 5%); } }
+@keyframes pop { from { opacity: 0; transform: scale(0.5); } }
+@keyframes float { 50% { transform: translateY(-5px); } }
+@keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -2% 0 0); } }
+@keyframes blink { to { opacity: 0; } }

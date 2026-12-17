@@ -1,0 +1,17 @@
+# Dependencies and generated files
+node_modules/
+dist/
+dist-ssr/
+
+# Private configuration
+.env
+.env.*
+*.key
+*.pem
+
+# Local files
+.claude/
+*.zip
+*.log
+.DS_Store
+Thumbs.db

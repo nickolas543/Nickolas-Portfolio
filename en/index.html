@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nickolas Almendariz, full stack developer</title>
+    <meta name="description" content="Portfolio of Nickolas Almendariz, Information Systems Engineering student at UPC in Peru. Complete web systems, from the interface to the database." />
+    <meta name="theme-color" content="#0d1117" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Nickolas Almendariz, full stack developer" />
+    <meta property="og:description" content="Portfolio of Nickolas Almendariz, Information Systems Engineering student at UPC in Peru. Complete web systems, from the interface to the database." />
+    <meta vite-ignore property="og:image" content="/img/compartir.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link vite-ignore rel="alternate" hreflang="es" href="/" />
+    <link vite-ignore rel="alternate" hreflang="en" href="/en/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // Antes de pintar: respeta la preferencia de movimiento del sistema o la que se eligió en la página.
+      (function (html) {
+        var saved;
+        try { saved = localStorage.getItem('motion'); } catch (e) {}
+        html.dataset.motion = saved || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on');
+      })(document.documentElement);
+    </script>
+  </head>
+  <body>
+    <div id="root"><!--app--></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
